@@ -32,13 +32,49 @@ A backend inventory management project with a Flask REST API and a terminal-base
 
 ## Installation
 
-```bash
-git clone <repository-url>
-cd inventory-system
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+1. Clone the repository:
+
+    ```bash
+    git clone <repository-url>
+    ```
+
+2. Change into the project directory:
+
+    ```bash
+    cd inventory-system
+    ```
+
+3. Install dependencies using `pipenv`:
+
+    ```bash
+    pipenv install
+    ```
+
+4. Activate the Pipenv shell:
+
+    ```bash
+    pipenv shell
+    ```
+
+If you prefer a standard virtual environment instead of `pipenv`, use these steps:
+
+1. Create a virtual environment:
+
+    ```bash
+    python3 -m venv .venv
+    ```
+
+2. Activate the virtual environment:
+
+    ```bash
+    source .venv/bin/activate
+    ```
+
+3. Install dependencies:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
 
 ## Running the API Server
 
@@ -47,18 +83,15 @@ The CLI client expects the backend API to be available at `http://localhost:5000
 Start the Flask server in a separate terminal.
 
 ```bash
-export FLASK_APP=server
-export FLASK_ENV=development
+export FLASK_APP=app.py
 flask run
 ```
 
 or
 
 ```bash
-python -m flask run --app server
+python app.py
 ```
-
-> Note: The current repository snapshot contains `server/__init__.py` but does not include the expected `server/app.py` module. Confirm the server entrypoint before running.
 
 ## Running the CLI Client
 
